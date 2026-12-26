@@ -3,7 +3,7 @@ next_id: int = 1
 
 def create_document(title: str, content: str, category: str) -> int:
     validate_document_types(title, content, category)
-    title, content, category = nomalize_document(title, content, category)
+    title, content, category = normalize_document(title, content, category)
     validate_document(title, content, category)
 
     global next_id
@@ -30,5 +30,5 @@ def validate_document(title: str, content: str, category: str) -> None:
     if not title or not content or not category:
         raise ValueError('Title, content, and category cannot be empty')
 
-def nomalize_document(title: str, content: str, category: str) -> tuple[str, str, str]:
+def normalize_document(title: str, content: str, category: str) -> tuple[str, str, str]:
     return title.strip(), content.strip(), category.strip()

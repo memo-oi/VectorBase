@@ -16,7 +16,7 @@ def main() -> None:
             case 1:
                 try:
                     print('Creating document...')
-                    title, content, category = get_document_input()
+                    title, content, category = menu.get_document_input()
 
                     doc_id = document_service.create_document(title, content, category)
                     print(f'Document created with ID: {doc_id}')
@@ -30,7 +30,7 @@ def main() -> None:
             case 2:
                 print('Getting all documents...')
                 documents = document_service.get_all_documents()
-                display_document(documents)
+                menu.display_document(documents)
                  
             case 3:
                 print('Getting document by ID...')
@@ -49,27 +49,6 @@ def main() -> None:
                 break
             case _:
                 print('Invalid option')
-
-def get_document_input() -> tuple[str, str, str]:
-    title = input('Enter document title: ')
-    content = input('Enter document content: ')
-    category = input('Enter document category: ')
-    return title, content, category
-
-def display_document(documents: dict[int, dict[str, str]]) -> None:
-    if not documents:
-        print('No documents found.')
-    else:
-        print('========== DOCUMENT LIST ==========')
-        for doc_id, doc in documents.items():
-            print()
-            print("ID           :", doc_id)
-            print("Title        :", doc['title'])
-            print("Content      :", doc['content'])
-            print("Category     :", doc['category'])
-            print()
-            print('-----------------------------------')
-        print('Total documents:', len(documents))
 
 if __name__ == "__main__":
     main()
