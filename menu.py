@@ -23,7 +23,7 @@ def get_document_input() -> tuple[str, str, str]:
     return title, content, category
 
 def get_document_id_input() -> int:
-    return input('Enter document ID: ')
+    return int(input('Enter document ID: '))
 
 def display_documents(documents: dict[int, dict[str, str]]) -> None:
     print('========== DOCUMENT LIST ==========')
@@ -40,11 +40,11 @@ def display_documents(documents: dict[int, dict[str, str]]) -> None:
 def display_document(document_id: int, document: dict[str, str] | None) -> None:
     print('========== DOCUMENT DETAILS ==========')
     if document is None:
-        print('Document not found.')
+        print(f'Document with ID {document_id} not found')
     else:
         display_document_detail(document_id, document)
 
-def display_document_detail(document_id: int, document: dict[str, str] | None) -> None:
+def display_document_detail(document_id: int, document: dict[str, str]) -> None:
         print("ID           :", document_id)
         print("Title        :", document['title'])
         print("Content      :", document['content'])
