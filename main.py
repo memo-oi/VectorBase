@@ -14,21 +14,20 @@ def main() -> None:
             break
         match choice:
             case 1:
-                print('Creating document...')
-                title = input('Enter document title: ')
-                content = input('Enter document content: ')
-                category = input('Enter document category: ')
+                try:
+                    print('Creating document...')
+                    title = input('Enter document title: ')
+                    content = input('Enter document content: ')
+                    category = input('Enter document category: ')
 
-                title = title.strip()
-                content = content.strip()   
-                category = category.strip()
+                    doc_id = document_service.create_document(title, content, category)
+                    print(f'Document created with ID: {doc_id}')
+                except EOFError:
+                    print('Exiting...')
+                    break
 
-                if not title or not content or not category:
-                    print('Title, content, and category cannot be empty')
-                    continue
-
-                doc_id = document_service.create_document(title, content, category)
-                print(f'Document created with ID: {doc_id}')
+                except ValueError as e:
+                    print(f'Error: {e}')
 
             case 2:
                 print('Getting all documents...')
