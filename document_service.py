@@ -14,6 +14,12 @@ def create_document(title: str, content: str, category: str) -> int:
 
     return document_id
 
+def get_all_documents() -> dict[int, dict[str, str]]:
+    return {
+        key: value.copy()
+        for key, value in documents.items()
+    }
+
 
 def validate_document_types(title: str, content: str, category: str) -> None:
     value = [title, content, category]
