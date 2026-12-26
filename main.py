@@ -19,6 +19,10 @@ def main() -> None:
                     title = input('Enter document title: ')
                     content = input('Enter document content: ')
                     category = input('Enter document category: ')
+    
+                    validate_document_types(title, content, category)
+                    title, content, category = nomalize_document(title, content, category)
+                    validate_document(title, content, category)
 
                     doc_id = document_service.create_document(title, content, category)
                     print(f'Document created with ID: {doc_id}')
@@ -49,7 +53,19 @@ def main() -> None:
                 break
             case _:
                 print('Invalid option')
-    
+
+def validate_document_types(title: str, content: str, category: str) -> None:
+    value = [title, content, category]
+    if not all(isinstance(v, str) for v in value):
+        raise ValueError('Title, content, and category must be strings')
+
+def validate_document(title: str, content: str, category: str) -> None:
+    if not title or not content or not category:
+        raise ValueError('Title, content, and category cannot be empty')
+
+def nomalize_document(title: str, content: str, category: str) -> tuple[str, str, str]:
+    return title.strip(), content.strip(), category.strip()
+   
 
 if __name__ == "__main__":
     main()
