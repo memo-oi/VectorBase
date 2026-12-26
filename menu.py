@@ -22,18 +22,30 @@ def get_document_input() -> tuple[str, str, str]:
     category = input('Enter document category: ')
     return title, content, category
 
-def display_document(documents: dict[int, dict[str, str]]) -> None:
+def get_document_id_input() -> int:
+    return int(input('Enter document ID: '))
+
+def display_documents(documents: dict[int, dict[str, str]]) -> None:
     print('========== DOCUMENT LIST ==========')
-    
     if not documents:
         print('No documents found.')
     else:
         for doc_id, doc in documents.items():
             print()
-            print("ID           :", doc_id)
-            print("Title        :", doc['title'])
-            print("Content      :", doc['content'])
-            print("Category     :", doc['category'])
+            display_document_detail(doc_id, doc)
             print()
             print('-----------------------------------')
         print('Total documents:', len(documents))
+
+def display_document(document_id: int, document: dict[str, str] | None) -> None:
+    print('========== DOCUMENT DETAILS ==========')
+    if document is None:
+        print(f'Document with ID {document_id} not found')
+    else:
+        display_document_detail(document_id, document)
+
+def display_document_detail(document_id: int, document: dict[str, str]) -> None:
+        print("ID           :", document_id)
+        print("Title        :", document['title'])
+        print("Content      :", document['content'])
+        print("Category     :", document['category'])
