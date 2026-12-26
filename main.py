@@ -36,13 +36,19 @@ def main() -> None:
                 print('Getting document by ID...')
                 try:
                     document_id = menu.get_document_id_input()
-                    document = document_service.get_document_by_id(document_id)
-                    menu.display_document(document_id, document)
                 except EOFError:
                     print('Exiting...')
                     break
+                except TypeError as e:
+                    print('Invalid input')
+                    continue
+                try:
+                    document = document_service.get_document_by_id(document_id)
+                    menu.display_document(document_id, document)
                 except (ValueError, TypeError) as e:
                     print(f'Error: {e}')
+                    continue
+
             case 4:
                 print('Updating document...')
                 # Add logic to update a document
