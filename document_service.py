@@ -2,7 +2,6 @@ documents: dict[int, dict[str, str]] = {}
 next_id: int = 1
 
 def create_document(title: str, content: str, category: str) -> int:
-
     validate_document_types(title, content, category)
     title, content, category = nomalize_document(title, content, category)
     validate_document(title, content, category)
@@ -19,7 +18,7 @@ def create_document(title: str, content: str, category: str) -> int:
 def validate_document_types(title: str, content: str, category: str) -> None:
     value = [title, content, category]
     if not all(isinstance(v, str) for v in value):
-        raise ValueError('Title, content, and category must be strings')
+        raise TypeError('Title, content, and category must be strings')
 
 def validate_document(title: str, content: str, category: str) -> None:
     if not title or not content or not category:
