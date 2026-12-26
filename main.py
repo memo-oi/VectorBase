@@ -30,10 +30,20 @@ def main() -> None:
             case 2:
                 print('Getting all documents...')
                 documents = document_service.get_all_documents()
-                menu.display_document(documents)
+                menu.display_documents(documents)
                  
             case 3:
                 print('Getting document by ID...')
+                try:
+                    document_id = int(menu.get_document_id_input())
+                    document = document_service.get_document_by_id(document_id)
+                    menu.display_document(document_id, document)
+                except EOFError:
+                    print('Exiting...')
+                    break
+                except ValueError or TypeError as e:
+                    print(f'Error: {e}')
+
                 # Add logic to get a document by ID
             case 4:
                 print('Updating document...')

@@ -20,6 +20,10 @@ def get_all_documents() -> dict[int, dict[str, str]]:
         for key, value in documents.items()
     }
 
+def get_document_by_id(document_id: int) -> dict[str, str] | None:
+    validate_document_id(document_id)
+    document = documents.get(document_id)
+    return document.copy() if document is not None else None
 
 def validate_document_types(title: str, content: str, category: str) -> None:
     value = [title, content, category]
@@ -32,3 +36,9 @@ def validate_document(title: str, content: str, category: str) -> None:
 
 def normalize_document(title: str, content: str, category: str) -> tuple[str, str, str]:
     return title.strip(), content.strip(), category.strip()
+
+def validate_document_id(document_id: int) -> None:
+    if type(document_id) is not int:
+        raise TypeError('Invalid document ID type')
+    elif document_id <= 0:
+        raise ValueError('Invalid document ID')
