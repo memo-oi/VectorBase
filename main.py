@@ -39,7 +39,7 @@ def main() -> None:
                 except EOFError:
                     print('Exiting...')
                     break
-                except TypeError as e:
+                except ValueError as e:
                     print('Invalid input')
                     continue
                 try:
