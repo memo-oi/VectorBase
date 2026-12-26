@@ -12,7 +12,6 @@ def display_menu() -> None:
     print('6. Search document')
     print('0. Exit')
     print()
-    print('Select an option: ')
     
 def get_user_choice() -> int:
-    return int(input())
+    return int(input('Select an option: '))

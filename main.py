@@ -1,4 +1,5 @@
 import menu
+import document_service
 
 def main() -> None:
     while True:
@@ -14,7 +15,21 @@ def main() -> None:
         match choice:
             case 1:
                 print('Creating document...')
-                # Add logic to create a document
+                title = input('Enter document title: ')
+                content = input('Enter document content: ')
+                category = input('Enter document category: ')
+
+                title = title.strip()
+                content = content.strip()   
+                category = category.strip()
+
+                if not title or not content or not category:
+                    print('Title, content, and category cannot be empty')
+                    continue
+
+                doc_id = document_service.create_document(title, content, category)
+                print(f'Document created with ID: {doc_id}')
+
             case 2:
                 print('Getting all documents...')
                 # Add logic to get all documents
